@@ -1,0 +1,105 @@
+:root {
+    --flicker-neon: #00ff66;
+    --flicker-accent: #ff00cc;
+    --bg-dark: #050010;
+}
+
+/* Global Reset & Body Styling for Full Screen Chaos */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: var(--bg-dark);
+    color: var(--flicker-neon);
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* --- 360° COLOR CYCLING EFFECT --- */
+/* The keyframe animation for the rapid color shift (1000s of colors) */
+@keyframes hueCycle {
+    0% { filter: hue-rotate(0deg) contrast(1.5) saturate(1.5); }
+    100% { filter: hue-rotate(360deg) contrast(1.5) saturate(1.5); }
+}
+
+/* --- BACKGROUND DIGITAL NOISE LAYER --- */
+#bg-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    opacity: 0.3; /* Less dominant than the map */
+    /* APPLY THE 360° HUE ROTATION TO THE BACKGROUND */
+    animation: hueCycle 15s linear infinite;
+}
+
+/* --- FOREGROUND INTERFACE --- */
+.main-interface {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 1vw;
+    /* Apply a faint hue-cycle to everything for overall effect */
+    filter: drop-shadow(0 0 5px var(--flicker-neon));
+}
+
+/* --- HEADER AND GLITCH EFFECT --- */
+.neon-title-box {
+    text-align: center;
+    padding: 10px;
+    border-bottom: 2px solid var(--flicker-accent);
+    margin-bottom: 10px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.glitch-text {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-shadow: 0 0 10px var(--flicker-accent), 0 0 20px var(--flicker-neon);
+    animation: flicker 0.03s infinite alternate;
+}
+
+@keyframes flicker {
+    0%, 100% { text-shadow: 0 0 10px var(--flicker-accent); opacity: 1; }
+    45% { opacity: 0.9; text-shadow: none; }
+    55% { opacity: 1; text-shadow: 0 0 8px var(--flicker-neon); }
+    80% { opacity: 0.95; }
+}
+
+/* --- MAP CONTAINER STYLING --- */
+.map-grid-panel {
+    flex: 1; /* Take up the remaining height */
+    border: 4px solid var(--flicker-neon);
+    box-shadow: 0 0 40px var(--flicker-neon);
+    /* APPLY THE COLOR CYCLING TO THE MAP CONTAINER ITSELF */
+    animation: hueCycle 20s linear infinite;
+    filter: saturate(1.2) contrast(1.2); 
+    overflow: hidden;
+}
+
+#map-container {
+    height: 100%;
+    width: 100%;
+}
+
+/* Custom styling for Leaflet popups */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+    background: #000000e0;
+    color: var(--flicker-neon);
+    border: 1px solid var(--flicker-accent);
+    box-shadow: 0 0 10px var(--flicker-accent);
+    font-family: 'Courier New', monospace;
+}
+
+.popup-detail {
+    margin-bottom: 5px;
+    padding: 2px 0;
+    border-bottom: 1px dashed rgba(0, 255, 102, 0.2);
+}
+
+.detail-label {
+    color: var(--flicker-accent);
+    font-weight: bold;
+}
